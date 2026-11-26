@@ -105,6 +105,8 @@ const KNOWN_SUBJECT_IDS = [
   'malware-analysis-reverse-engineering',
   'digital-forensics-incident-response',
   'cloud-container-security',
+  'security-governance-risk-law',
+  'cryptography',
 ];
 
 type Level = 'ERROR' | 'WARN';

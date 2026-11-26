@@ -1,12 +1,12 @@
 # Teach Me — a personal university for CS, Data Science, Mathematics, Statistics, Economics, Physics, Chemistry, Biology and Astronomy
 
 A self-directed learning system: a course catalog, a learning-management dashboard and a personal
-knowledge base in one local web app. Eighty subjects (25 core tracks plus 55 additional
-subjects, 2,146 lessons, about 6,430 study hours), each with a full curriculum of modules, lessons,
+knowledge base in one local web app. Eighty-two subjects (25 core tracks plus 57 additional
+subjects, 2,195 lessons, about 6,560 study hours), each with a full curriculum of modules, lessons,
 learning objectives, curated free resources, exercises, projects and a mastery checklist.
-Mathematics, economics, physics, chemistry, biology and astronomy subjects and the startup course end in a capstone. The 26 CS
+Mathematics, economics, physics, chemistry, biology and astronomy subjects and the startup and security governance courses end in a capstone. The 27 CS
 subjects, 8 data science subjects and Probability and Statistics for Scientists each have two machine
-problems and a final project for GitHub, 105 projects in all, adding about 2,810 hours. Progress, notes and bookmarks are stored in your browser; nothing leaves
+problems and a final project for GitHub, 108 projects in all, adding about 2,900 hours. Progress, notes and bookmarks are stored in your browser; nothing leaves
 your machine.
 
 ## Running it

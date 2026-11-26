@@ -1,6 +1,6 @@
 # Curriculum plan
 
-Ten categories, 25 core tracks, 55 additional recommended subjects. Each subject file in
+Ten categories, 25 core tracks, 57 additional recommended subjects. Each subject file in
 `src/data/subjects/` is the source of truth for its own content; this document fixes the
 subject IDs, categories, prerequisite graph and the module outline each subject must cover.
 Subject IDs below are final and are referenced by `src/data/paths.ts` and by
@@ -29,6 +29,7 @@ Legend: **Diff** = difficulty, **Hrs** = estimated hours, **Core** = one of the 
 | `malware-analysis-reverse-engineering` | Malware Analysis and Reverse Engineering | advanced | 85 | cybersecurity, systems-programming, operating-systems | additional |
 | `digital-forensics-incident-response` | Digital Forensics and Incident Response | advanced | 78 | cybersecurity, operating-systems, computer-networks | additional |
 | `cloud-container-security` | Cloud and Container Security | advanced | 73 | cybersecurity, computer-networks, operating-systems | additional |
+| `cryptography` | Cryptography | advanced | 73 | discrete-mathematics, cybersecurity | additional |
 | `embedded-systems-iot` | Embedded Systems and IoT | intermediate | 90 | systems-programming, computer-architecture | additional |
 | `distributed-systems` | Distributed Systems | advanced | 90 | operating-systems, computer-networks, databases | additional |
 | `rust-programming` | Rust Programming | intermediate | 80 | programming-fundamentals | additional |
@@ -183,6 +184,7 @@ multiple-choice quiz.
 | ID | Title | Diff | Hrs | Prerequisites | Core |
 |---|---|---|---|---|---|
 | `startup-founding-and-funding` | Building and Funding a Startup | beginner | 70 | — | additional |
+| `security-governance-risk-law` | Security Governance, Risk, Compliance and Law | intermediate | 64 | cybersecurity | additional |
 
 ## Module outlines
 
@@ -277,6 +279,15 @@ Coursework: MP 1 `mftline` (NTFS parser and timestomp detector), MP 2 `memtriage
 1. `cloud-foundations` (shared responsibility, accounts and guardrails, cloud networks, keys and secrets) 2. `cloud-identity` (policy language, evaluation logic, roles and federation, privilege escalation) 3. `cloud-workloads` (instance metadata, serverless, infrastructure as code, posture and threat detection) 4. `container-security` (images and layers, runtime isolation and escapes, hosts and registries, runtime detection) 5. `kubernetes-security` (attack surface, RBAC, Pod Security and admission, network policies and secrets) 6. `platforms-and-assurance` (managed Kubernetes, Azure and Google Cloud, benchmarks, attack paths)
 Takes the container, sandboxing and supply-chain lessons of `cybersecurity` to production depth, and complements the cloud-log investigation lesson of `digital-forensics-incident-response` with prevention and detection. All labs run locally (kind, LocalStack, the EC2 metadata mock, flaws.cloud); a cloud account is optional.
 Coursework: MP 1 `polcheck` (IAM policy evaluator and escalation finder), MP 2 `imagegate` (image and runtime gate with SARIF), final project `guardrails` (secure-by-default platform with an attack harness and negative tests).
+
+### cryptography
+1. `secrecy-and-randomness` (security goals and definitions as games, perfect secrecy, computational security, PRGs and stream ciphers) 2. `symmetric-encryption` (PRFs, PRPs and block ciphers, modes and CPA security, MACs, authenticated encryption) 3. `hashing-randomness-and-number-theory` (hash functions, key derivation and randomness, modular arithmetic and groups, hard problems) 4. `public-key-cryptography` (Diffie-Hellman, public-key encryption, digital signatures, elliptic curves) 5. `cryptographic-protocols` (TLS 1.3 key schedule, Signal and MLS, commitments and zero knowledge, secret sharing and MPC) 6. `post-quantum-and-real-world` (post-quantum cryptography, PQC migration, side channels and constant-time code, case studies, cryptography engineering)
+Modelled on Stanford CS 255 and MIT graduate cryptography. Goes beneath the applied-cryptography module of `cybersecurity` (definitions, reductions, constructions and attacks), and links to `discrete-mathematics` for number theory and to `quantum-computing` for Shor's algorithm.
+Coursework: MP 1 `aead-from-spec` (ChaCha20-Poly1305 from RFC 8439, and a padding oracle on your own service), MP 2 `public-key-toolkit` (RSA-OAEP, X25519 and HKDF with interop tests, and attacks on your own toys), final project `pqvault` (end-to-end encrypted shared vault with hybrid X25519 + ML-KEM-768).
+
+### security-governance-risk-law
+1. `security-governance` (governance and accountability, policies and standards, NIST CSF 2.0, CIS Controls and ISO 27001, roles, culture and awareness) 2. `risk-management` (assessment, quantitative risk and Monte Carlo, treatment, appetite and insurance, third-party risk) 3. `compliance-and-assurance` (the compliance landscape, ISO 27001 ISMS, SOC 2 reports, audits and control testing) 4. `privacy-and-data-protection` (principles, the GDPR, US and global law, privacy engineering) 5. `cyber-law-and-ethics` (computer-crime law and authorisation, breach notification and vulnerability disclosure, contracts and IP, professional ethics) 6. `security-leadership` (metrics and board reporting, continuity and resilience, roadmaps and budgets, crisis governance)
+A `misc` subject with a capstone (design a security, privacy and compliance programme) instead of coursework. Complements the technical security courses, and links to `data-ethics-and-policy` for privacy ethics and Illinois BIPA rather than repeating them. Not legal advice.
 
 ### embedded-systems-iot
 1. `microcontroller-foundations` 2. `gpio-timers-interrupts` 3. `serial-protocols-and-sensors` (UART, I2C, SPI) 4. `real-time-systems-and-rtos` 5. `power-and-analog` 6. `connectivity-and-iot-protocols` (BLE, WiFi, MQTT) 7. `firmware-engineering-and-security`
@@ -753,12 +764,12 @@ Capstone: analyse a real X-ray or gravitational-wave dataset and interpret it ph
 
 ## Completion status
 
-All 80 subjects are written. Every lesson is fully populated: none is marked `outline`.
+All 82 subjects are written. Every lesson is fully populated: none is marked `outline`.
 `npm run validate` reports no errors and no warnings.
 
 | Category | Subjects | Lessons |
 |---|---|---|
-| Computer Science | 26 | 667 |
+| Computer Science | 27 | 692 |
 | Data Science | 8 | 225 |
 | Mathematics | 19 | 468 |
 | Statistics | 2 | 56 |
@@ -767,13 +778,13 @@ All 80 subjects are written. Every lesson is fully populated: none is marked `ou
 | Chemistry | 2 | 69 |
 | Biology | 1 | 38 |
 | Astronomy | 6 | 158 |
-| Miscellaneous | 1 | 35 |
-| **Total** | **80** | **2,146** |
+| Miscellaneous | 2 | 59 |
+| **Total** | **82** | **2,195** |
 
 Run `npm run validate` for the per-subject table (modules, lessons, hours).
 
-The CS and data science subjects and `probability-statistics` have coursework: 70 machine problems and 35 final
-projects, about 2,810 hours on top of the subject hours. Mathematics subjects use module projects
+The CS and data science subjects and `probability-statistics` have coursework: 72 machine problems and 36 final
+projects, about 2,900 hours on top of the subject hours. Mathematics subjects use module projects
 and a capstone instead. Specs were checked by script, by reasoning
 or on sample runs. Almost none has been built end to end, so treat numeric targets and timings as
 estimates.
