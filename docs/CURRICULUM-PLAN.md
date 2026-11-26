@@ -1,6 +1,6 @@
 # Curriculum plan
 
-Nine categories, 25 core tracks, 50 additional recommended subjects. Each subject file in
+Ten categories, 25 core tracks, 55 additional recommended subjects. Each subject file in
 `src/data/subjects/` is the source of truth for its own content; this document fixes the
 subject IDs, categories, prerequisite graph and the module outline each subject must cover.
 Subject IDs below are final and are referenced by `src/data/paths.ts` and by
@@ -26,6 +26,9 @@ Legend: **Diff** = difficulty, **Hrs** = estimated hours, **Core** = one of the 
 | `systems-programming` | Systems Programming in C and Rust | intermediate | 80 | programming-fundamentals, computer-architecture | additional |
 | `theory-of-computation` | Theory of Computation | advanced | 70 | discrete-mathematics | additional |
 | `cybersecurity` | Cybersecurity | advanced | 90 | computer-networks, operating-systems, systems-programming | additional |
+| `malware-analysis-reverse-engineering` | Malware Analysis and Reverse Engineering | advanced | 85 | cybersecurity, systems-programming, operating-systems | additional |
+| `digital-forensics-incident-response` | Digital Forensics and Incident Response | advanced | 78 | cybersecurity, operating-systems, computer-networks | additional |
+| `cloud-container-security` | Cloud and Container Security | advanced | 73 | cybersecurity, computer-networks, operating-systems | additional |
 | `embedded-systems-iot` | Embedded Systems and IoT | intermediate | 90 | systems-programming, computer-architecture | additional |
 | `distributed-systems` | Distributed Systems | advanced | 90 | operating-systems, computer-networks, databases | additional |
 | `rust-programming` | Rust Programming | intermediate | 80 | programming-fundamentals | additional |
@@ -259,6 +262,21 @@ Capstone: a formal write-up of reductions plus a simulator for automata and Turi
 ### cybersecurity
 1. `security-mindset-and-threat-models` 2. `applied-cryptography` 3. `memory-safety-and-binary-exploitation` 4. `web-security` 5. `network-and-system-security` 6. `authentication-and-access-control` 7. `secure-development-and-incident-response`
 Capstone: a full security assessment of a deliberately vulnerable application with fixes and a report.
+
+### malware-analysis-reverse-engineering
+1. `foundations-and-the-lab` (isolated lab, PE and ELF, static triage) 2. `reading-machine-code` (x86-64, compiler idioms, Ghidra, structs and hashed APIs) 3. `dynamic-analysis` (monitoring, debugging, network and C2, instrumentation and emulation) 4. `packing-obfuscation-and-evasion` 5. `malware-families` (ransomware, loaders and infostealers, scripts and LOLBins, Linux, IoT and Android) 6. `detection-and-reporting` (YARA, ATT&CK and STIX, reports, pipelines)
+Complements `cybersecurity` without repeating it: that course exploits and defends; this one takes apart programs someone else wrote. All samples are benign programs the learner builds, crackmes or test files.
+Coursework: MP 1 `pescope` (PE triage tool), MP 2 `unveil` (defeat a self-built evasive sample), final project `sift` (triage pipeline with measured detections).
+
+### digital-forensics-incident-response
+1. `forensic-foundations` (process, evidence handling, acquisition, storage and partitions) 2. `file-system-forensics` (NTFS MFT, ext4, FAT and APFS, deleted files and carving, timelines) 3. `windows-artefacts` (registry, evidence of execution, event logs, browser, email and Office) 4. `memory-forensics` (Volatility 3, processes and connections, injected code and rootkits) 5. `network-host-and-cloud-evidence` (packet captures, flow and Zeek logs, Linux and macOS, cloud and SaaS audit logs) 6. `incident-response-operations` (readiness, scoping, containment and recovery, threat hunting, reporting)
+Complements `cybersecurity` (one lesson on the IR lifecycle and logging) and `malware-analysis-reverse-engineering` (the samples an investigation finds): this course is about the evidence and the investigation. All evidence is staged by the learner in lab VMs, or comes from public training images.
+Coursework: MP 1 `mftline` (NTFS parser and timestomp detector), MP 2 `memtriage` (memory triage with corroboration), final project `chronicle` (collector and super-timeline investigator, scored against a staged intrusion).
+
+### cloud-container-security
+1. `cloud-foundations` (shared responsibility, accounts and guardrails, cloud networks, keys and secrets) 2. `cloud-identity` (policy language, evaluation logic, roles and federation, privilege escalation) 3. `cloud-workloads` (instance metadata, serverless, infrastructure as code, posture and threat detection) 4. `container-security` (images and layers, runtime isolation and escapes, hosts and registries, runtime detection) 5. `kubernetes-security` (attack surface, RBAC, Pod Security and admission, network policies and secrets) 6. `platforms-and-assurance` (managed Kubernetes, Azure and Google Cloud, benchmarks, attack paths)
+Takes the container, sandboxing and supply-chain lessons of `cybersecurity` to production depth, and complements the cloud-log investigation lesson of `digital-forensics-incident-response` with prevention and detection. All labs run locally (kind, LocalStack, the EC2 metadata mock, flaws.cloud); a cloud account is optional.
+Coursework: MP 1 `polcheck` (IAM policy evaluator and escalation finder), MP 2 `imagegate` (image and runtime gate with SARIF), final project `guardrails` (secure-by-default platform with an attack harness and negative tests).
 
 ### embedded-systems-iot
 1. `microcontroller-foundations` 2. `gpio-timers-interrupts` 3. `serial-protocols-and-sensors` (UART, I2C, SPI) 4. `real-time-systems-and-rtos` 5. `power-and-analog` 6. `connectivity-and-iot-protocols` (BLE, WiFi, MQTT) 7. `firmware-engineering-and-security`
@@ -735,12 +753,12 @@ Capstone: analyse a real X-ray or gravitational-wave dataset and interpret it ph
 
 ## Completion status
 
-All 77 subjects are written. Every lesson is fully populated: none is marked `outline`.
+All 80 subjects are written. Every lesson is fully populated: none is marked `outline`.
 `npm run validate` reports no errors and no warnings.
 
 | Category | Subjects | Lessons |
 |---|---|---|
-| Computer Science | 23 | 595 |
+| Computer Science | 26 | 667 |
 | Data Science | 8 | 225 |
 | Mathematics | 19 | 468 |
 | Statistics | 2 | 56 |
@@ -750,12 +768,12 @@ All 77 subjects are written. Every lesson is fully populated: none is marked `ou
 | Biology | 1 | 38 |
 | Astronomy | 6 | 158 |
 | Miscellaneous | 1 | 35 |
-| **Total** | **77** | **2,074** |
+| **Total** | **80** | **2,146** |
 
 Run `npm run validate` for the per-subject table (modules, lessons, hours).
 
-The CS and data science subjects and `probability-statistics` have coursework: 64 machine problems and 32 final
-projects, about 2,560 hours on top of the subject hours. Mathematics subjects use module projects
+The CS and data science subjects and `probability-statistics` have coursework: 70 machine problems and 35 final
+projects, about 2,810 hours on top of the subject hours. Mathematics subjects use module projects
 and a capstone instead. Specs were checked by script, by reasoning
 or on sample runs. Almost none has been built end to end, so treat numeric targets and timings as
 estimates.

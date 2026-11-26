@@ -1,12 +1,12 @@
 # Teach Me — a personal university for CS, Data Science, Mathematics, Statistics, Economics, Physics, Chemistry, Biology and Astronomy
 
 A self-directed learning system: a course catalog, a learning-management dashboard and a personal
-knowledge base in one local web app. Seventy-seven subjects (25 core tracks plus 52 additional
-subjects, 2,074 lessons, about 6,190 study hours), each with a full curriculum of modules, lessons,
+knowledge base in one local web app. Eighty subjects (25 core tracks plus 55 additional
+subjects, 2,146 lessons, about 6,430 study hours), each with a full curriculum of modules, lessons,
 learning objectives, curated free resources, exercises, projects and a mastery checklist.
-Mathematics, economics, physics, chemistry, biology and astronomy subjects and the startup course end in a capstone. The 23 CS
+Mathematics, economics, physics, chemistry, biology and astronomy subjects and the startup course end in a capstone. The 26 CS
 subjects, 8 data science subjects and Probability and Statistics for Scientists each have two machine
-problems and a final project for GitHub, 96 projects in all, adding about 2,560 hours. Progress, notes and bookmarks are stored in your browser; nothing leaves
+problems and a final project for GitHub, 105 projects in all, adding about 2,810 hours. Progress, notes and bookmarks are stored in your browser; nothing leaves
 your machine.
 
 ## Running it
@@ -38,7 +38,7 @@ progress. Use Settings > Export / Import to move it between them.
 
 ## Using it
 
-- **Dashboard**: overall progress, the three categories, recommended next lessons (continue active
+- **Dashboard**: overall progress, the ten categories, recommended next lessons (continue active
   subjects, then subjects whose prerequisites you have met), recently completed lessons.
 - **Subjects**: filter by category, difficulty and status; sort; or switch to the prerequisite map,
   which arranges subjects in tiers so you can see what unlocks what.
@@ -66,7 +66,7 @@ src/
   data/
     types.ts            data model (Subject > Module > Lesson > Resource/Exercise/SelfCheck)
     define.ts           defineSubject(): derives stable IDs from slugs, validates structure
-    categories.ts       the three categories
+    categories.ts       the ten categories
     paths.ts            learning paths (ordered subject-id lists)
     subjects/*.ts       one file per subject; discovered automatically by subjects/index.ts
   store/                progress (localStorage) and theme providers
