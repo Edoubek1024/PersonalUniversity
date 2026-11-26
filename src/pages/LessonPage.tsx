@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -21,7 +21,7 @@ import { hours } from '@/lib/format';
 import { accentFor } from '@/components/ui';
 import { CourseworkRow } from '@/components/CourseworkRow';
 import { ResourceItem } from '@/components/ResourceItem';
-import { machineProblemsAfter } from '@/lib/coursework';
+import { courseworkHref, machineProblemsAfter } from '@/lib/coursework';
 import { useCourseCodes } from '@/store/settings';
 import { NotFound } from './NotFound';
 
@@ -43,20 +43,27 @@ export function LessonPage() {
   const { completedLessons, toggleLesson, checks, toggleCheck, notes, setNote, bookmarks, toggleBookmark, visit, selfChecks, setSelfCheck, quizAnswers, setQuizAnswer } = useProgress();
   const cc = useCourseCodes();
   const [noteDraft, setNoteDraft] = useState(notes[lessonId] ?? '');
+  // The latest unsaved edit, tagged with its lesson so it can never be saved under another one.
+  const pendingNote = useRef<{ id: string; text: string } | null>(null);
+
+  const flushNote = useCallback(() => {
+    const p = pendingNote.current;
+    pendingNote.current = null;
+    if (p) setNote(p.id, p.text);
+  }, [setNote]);
 
   useEffect(() => {
     if (lesson) visit(lesson.id);
     setNoteDraft(notes[lessonId] ?? '');
-    window.scrollTo({ top: 0 });
+    // Leaving the lesson (next/prev, or another page) saves an edit the debounce has not saved yet.
+    return flushNote;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lessonId]);
 
   useEffect(() => {
-    const t = setTimeout(() => {
-      if (noteDraft !== (notes[lessonId] ?? '')) setNote(lessonId, noteDraft);
-    }, 500);
+    const t = setTimeout(flushNote, 500);
     return () => clearTimeout(t);
-  }, [noteDraft, lessonId, notes, setNote]);
+  }, [noteDraft, flushNote]);
 
   if (!lesson || !subject) return <NotFound />;
 
@@ -240,7 +247,10 @@ export function LessonPage() {
         </h2>
         <textarea
           value={noteDraft}
-          onChange={(e) => setNoteDraft(e.target.value)}
+          onChange={(e) => {
+            setNoteDraft(e.target.value);
+            pendingNote.current = { id: lesson.id, text: e.target.value };
+          }}
           rows={6}
           placeholder="Write your own summary, derivations, questions, or links. Saved automatically in this browser."
           className="input min-h-[140px] resize-y font-mono text-[13px] leading-6"
@@ -282,6 +292,10 @@ export function LessonPage() {
             <Link to={`/subjects/${next.id}`} className="btn-outline">
               <span className="truncate">{next.title}</span>
               <ArrowRight size={16} aria-hidden />
+            </Link>
+          ) : subject.coursework ? (
+            <Link to={courseworkHref(subject.coursework.finalProject)} className="btn-outline">
+              Final project <ArrowRight size={16} aria-hidden />
             </Link>
           ) : (
             <Link to={`/subjects/${subject.id}#capstone`} className="btn-outline">

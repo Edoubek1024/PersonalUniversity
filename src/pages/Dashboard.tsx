@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
-import { subjects, totalLessonCount } from '@/data/subjects';
+import { lessonById, subjects, totalLessonCount } from '@/data/subjects';
 import { categories } from '@/data/categories';
 import { subjectCompletion, subjectStatus, useProgress } from '@/store/progress';
 import { recentlyCompleted, recommend } from '@/lib/recommend';
@@ -12,7 +12,7 @@ import { useCourseCodes } from '@/store/settings';
 export function Dashboard() {
   const { completedLessons, lastVisited } = useProgress();
   const cc = useCourseCodes();
-  const doneCount = Object.keys(completedLessons).filter((id) => subjects.some((s) => s.lessons.some((l) => l.id === id))).length;
+  const doneCount = Object.keys(completedLessons).filter((id) => lessonById.has(id)).length;
   const overallPct = totalLessonCount ? Math.round((doneCount / totalLessonCount) * 100) : 0;
   const active = subjects.filter((s) => subjectStatus(s, completedLessons) === 'active');
   const complete = subjects.filter((s) => subjectStatus(s, completedLessons) === 'complete');

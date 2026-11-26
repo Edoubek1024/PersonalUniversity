@@ -56,15 +56,17 @@ function save(state: ProgressState) {
   }
 }
 
+const isRecord = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
+
+/**
+ * True for a progress export. `null` or an array in any map is rejected: it would be saved, and
+ * every later page load would crash reading it.
+ */
 export function isProgressState(value: unknown): value is ProgressState {
-  if (!value || typeof value !== 'object') return false;
-  const v = value as Record<string, unknown>;
-  return (
-    typeof v.completedLessons === 'object' &&
-    typeof v.checks === 'object' &&
-    typeof v.notes === 'object' &&
-    typeof v.bookmarks === 'object'
-  );
+  if (!isRecord(value)) return false;
+  const required = [value.completedLessons, value.checks, value.notes, value.bookmarks];
+  const optional = [value.lastVisited, value.selfChecks, value.quizAnswers];
+  return required.every(isRecord) && optional.every((x) => x === undefined || isRecord(x));
 }
 
 interface ProgressActions {
@@ -202,7 +204,17 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       if (!isProgressState(parsed)) return { ok: false, error: 'File does not look like a Teach Me progress export.' };
       setState((s) =>
         mode === 'replace'
-          ? { ...emptyProgress(), ...parsed, version: 1 }
+          ? {
+              // Only the known maps, so fields such as the export's `exportedAt` are not stored.
+              ...emptyProgress(),
+              completedLessons: parsed.completedLessons,
+              checks: parsed.checks,
+              notes: parsed.notes,
+              bookmarks: parsed.bookmarks,
+              lastVisited: parsed.lastVisited ?? {},
+              selfChecks: parsed.selfChecks ?? {},
+              quizAnswers: parsed.quizAnswers ?? {},
+            }
           : {
               version: 1,
               completedLessons: { ...s.completedLessons, ...parsed.completedLessons },

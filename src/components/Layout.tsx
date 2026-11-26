@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { Bookmark, GraduationCap, LayoutDashboard, Library, Menu, Moon, NotebookPen, Route, Search, Settings, Sun, X } from 'lucide-react';
 import { useTheme } from '@/store/theme';
 import { SearchDialog } from './SearchDialog';
@@ -18,8 +18,20 @@ export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggle } = useTheme();
   const location = useLocation();
+  const navigationType = useNavigationType();
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
+
+  // A new page starts at the top, or at its #anchor (e.g. /subjects/x#capstone). Back and forward
+  // ('POP') are left to the browser's own scroll restoration. Child effects run before this one,
+  // so the anchor's element is already rendered. 'instant' overrides the stylesheet's smooth
+  // scrolling, which would otherwise animate across the whole page on every navigation.
+  useEffect(() => {
+    if (navigationType === 'POP') return;
+    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname, location.hash, navigationType]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -60,8 +72,13 @@ export function Layout() {
 
   return (
     <div className="min-h-screen">
+      {/* HashRouter would read "#main" as the route /main, so move focus instead of following the link. */}
       <a
         href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('main')?.focus();
+        }}
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-3 focus:py-2 focus:text-white"
       >
         Skip to content
