@@ -11,6 +11,8 @@
  *
  * Body (optional): the program, one instruction per line. Supported: add sub and or xor slt mul
  * rd, rs1, rs2 · addi andi ori xori slli srli rd, rs1, imm · lw rd, off(rs1) · sw rs2, off(rs1) · nop.
+ * MIPS spellings work too: registers $t0, $s1, $zero (or $8), and addu subu nor sltu addiu slti sll
+ * srl sra; # starts a comment in both.
  *
  * Params:
  *   forwarding  boolean   initial state of the forwarding toggle     default true
@@ -32,12 +34,18 @@ interface Instr {
   load: boolean;
 }
 
-const R3 = ['add', 'sub', 'and', 'or', 'xor', 'slt', 'mul'];
-const RI = ['addi', 'andi', 'ori', 'xori', 'slli', 'srli'];
+const R3 = ['add', 'sub', 'and', 'or', 'xor', 'slt', 'mul', 'addu', 'subu', 'nor', 'sltu'];
+const RI = ['addi', 'andi', 'ori', 'xori', 'slli', 'srli', 'addiu', 'slti', 'sll', 'srl', 'sra'];
+
+const MIPS_REGS = ['$zero', '$at', '$v0', '$v1', '$a0', '$a1', '$a2', '$a3', '$t0', '$t1', '$t2', '$t3', '$t4', '$t5', '$t6', '$t7', '$s0', '$s1', '$s2', '$s3', '$s4', '$s5', '$s6', '$s7', '$t8', '$t9', '$k0', '$k1', '$gp', '$sp', '$fp', '$ra'];
 
 function reg(s: string, line: string): number {
-  const m = /^x(\d{1,2})$/.exec(s.trim());
-  if (!m || +m[1] > 31) throw new Error(`"${s.trim()}" is not a register x0…x31 in "${line}"`);
+  const t = s.trim();
+  if (MIPS_REGS.includes(t)) return MIPS_REGS.indexOf(t);
+  const n = /^\$(\d{1,2})$/.exec(t);
+  if (n && +n[1] < 32) return +n[1];
+  const m = /^x(\d{1,2})$/.exec(t);
+  if (!m || +m[1] > 31) throw new Error(`"${s.trim()}" is not a register (x0…x31, or MIPS $t0, $s1, …) in "${line}"`);
   return +m[1];
 }
 
@@ -57,11 +65,11 @@ function parseProgram(src: string): Instr[] {
       if (args.length !== 3 || !/^-?\d+$/.test(args[2])) throw new Error(`${op} needs rd, rs1, imm: "${line}"`);
       out.push({ text: line, op, rd: reg(args[0], line), srcs: [reg(args[1], line)], load: false });
     } else if (op === 'lw' || op === 'sw') {
-      const mm = /^(-?\d+)\((x\d{1,2})\)$/.exec(args[1] ?? '');
+      const mm = /^(-?\d+)\((x\d{1,2}|\$\w+)\)$/.exec(args[1] ?? '');
       if (args.length !== 2 || !mm) throw new Error(`${op} needs ${op === 'lw' ? 'rd' : 'rs2'}, offset(rs1): "${line}"`);
       if (op === 'lw') out.push({ text: line, op, rd: reg(args[0], line), srcs: [reg(mm[2], line)], load: true });
       else out.push({ text: line, op, rd: null, srcs: [reg(mm[2], line), reg(args[0], line)], load: false });
-    } else throw new Error(`unsupported instruction "${op}" (use add, sub, and, or, xor, slt, mul, addi, andi, ori, xori, slli, srli, lw, sw, nop)`);
+    } else throw new Error(`unsupported instruction "${op}" (use ${[...R3, ...RI].join(', ')}, lw, sw, nop)`);
     if (out.length > 10) throw new Error('at most 10 instructions');
   }
   if (!out.length) throw new Error('the program is empty');
@@ -241,7 +249,7 @@ export default function PipelineDiagram({ params, body }: WidgetProps) {
                 const gap = d.consumer - d.producer;
                 const p = prog[d.producer];
                 const kind = p.load && gap === 1 ? 'load-use' : 'RAW';
-                return `${prog[d.consumer].op} (line ${d.consumer + 1}) reads x${d.reg} written by ${p.op} (line ${d.producer + 1})${gap === 1 ? ', the instruction just before' : `, ${gap} instructions earlier`}: ${kind}`;
+                return `${prog[d.consumer].op} (line ${d.consumer + 1}) reads ${prog.some((x) => x.text.includes('$')) ? MIPS_REGS[d.reg] : `x${d.reg}`} written by ${p.op} (line ${d.producer + 1})${gap === 1 ? ', the instruction just before' : `, ${gap} instructions earlier`}: ${kind}`;
               })
               .join('. ') + '.'}{' '}
         A program of n instructions needs at least n + 4 = {ideal} cycles; every extra cycle is a stall.

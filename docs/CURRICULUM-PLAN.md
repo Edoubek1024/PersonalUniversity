@@ -769,7 +769,7 @@ All 82 subjects are written. Every lesson is fully populated: none is marked `ou
 
 | Category | Subjects | Lessons |
 |---|---|---|
-| Computer Science | 27 | 692 |
+| Computer Science | 27 | 704 |
 | Data Science | 8 | 225 |
 | Mathematics | 19 | 468 |
 | Statistics | 2 | 56 |
@@ -779,7 +779,7 @@ All 82 subjects are written. Every lesson is fully populated: none is marked `ou
 | Biology | 1 | 38 |
 | Astronomy | 6 | 158 |
 | Miscellaneous | 2 | 59 |
-| **Total** | **82** | **2,195** |
+| **Total** | **82** | **2,207** |
 
 Run `npm run validate` for the per-subject table (modules, lessons, hours).
 

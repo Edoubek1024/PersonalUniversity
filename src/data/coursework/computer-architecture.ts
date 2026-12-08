@@ -144,6 +144,7 @@ The module's game is a good test program, but random instructions are better. An
       stretchGoals: [
         'Add breakpoints, single-stepping and a register view to `hemu`, driven by label names.',
         'Use `hasm`\'s source map to print a side-by-side trace of source lines and register values.',
+        'Add a MIPS mode to `hasm` for the subset in the MIPS machine-code lesson (R, I and J formats, labels, branch offsets, and `li`, `la` and `move`), and check its output word for word against a memory dump from MARS.',
       ],
     },
   ],

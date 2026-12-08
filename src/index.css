@@ -167,6 +167,8 @@
   .prose-lesson code:not(.not-prose *) {
     @apply rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[13px] text-ink;
     overflow-wrap: anywhere;
+    /* Show operators as typed: JetBrains Mono would draw Verilog's <= as ≤ and != as ≠. */
+    font-variant-ligatures: none;
   }
   .prose-lesson pre:not(.not-prose *) {
     @apply my-4 overflow-x-auto rounded-xl border border-line bg-surface-2 p-4 text-[13px] leading-6;
