@@ -107,6 +107,7 @@ const KNOWN_SUBJECT_IDS = [
   'cloud-container-security',
   'security-governance-risk-law',
   'cryptography',
+  'marketing-and-advertising',
 ];
 
 type Level = 'ERROR' | 'WARN';

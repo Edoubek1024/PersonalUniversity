@@ -185,6 +185,7 @@ multiple-choice quiz.
 |---|---|---|---|---|---|
 | `startup-founding-and-funding` | Building and Funding a Startup | beginner | 70 | — | additional |
 | `security-governance-risk-law` | Security Governance, Risk, Compliance and Law | intermediate | 64 | cybersecurity | additional |
+| `marketing-and-advertising` | Marketing and Advertising | beginner | 95 | — | additional |
 
 ## Module outlines
 
@@ -401,6 +402,27 @@ multiple-choice quiz.
 7. Running a fundraise: whether to raise, targeting investors, the pitch deck and narrative, the process, term sheets, due diligence and closing, securities law basics
 8. Running a private company: boards and fiduciary duties, hiring and employment, option plans and 409A valuations, taxes and compliance, investor updates, secondary sales
 9. Exits and endings: acquisitions, IPOs, liquidation waterfalls, down rounds, pivots, shutting a company down well
+
+### marketing-and-advertising (UIUC ADV 150)
+Make advertisements for your own product and improve them with data, applied to Meta (Facebook and
+Instagram) with Google Search, Performance Max, YouTube, TikTok and email where they help. Follows
+UIUC ADV 150 and BADM 320, with MIT 15.810, OpenStax *Principles of Marketing*, Meta Blueprint and
+Google Skillshop. Platform details are stated as of 2026 with links to the official pages; law is US
+federal with EU and UK notes, and is not legal advice. A fictional shop (Fernway, a refillable
+cleaning spray) runs through the exercises, each of which ends by applying the step to the learner's
+product. Three quiz questions per lesson; interactive tools: `mkt-funnel`, `mkt-ab-test`,
+`mkt-peeking`, `mkt-fatigue`, `mkt-feed-mock`. No coursework; module projects build to a capstone
+campaign (launching with real money is optional).
+1. `marketing-foundations` (marketing and the 4Ps/7Ps, segmentation, targeting and positioning, value proposition and unit economics, how brands grow: Ehrenberg-Bass and Binet and Field)
+2. `customer-and-market-research` (interviews and jobs to be done, voice of customer and message mining, surveys and market sizing, competitor research with ad libraries)
+3. `strategy-and-the-brief` (objectives, KPIs and the funnel, budgets, reach and share of voice, the creative brief)
+4. `making-the-ad-copy` (hooks and headlines, offers, proof and honest claims, copy frameworks, calls to action, message match and UTMs)
+5. `making-the-ad-visuals-and-video` (visual design for the feed, the first three seconds, sound off and captions, UGC, creator and founder ads, producing with a phone)
+6. `meta-advertising-in-practice` (account and structure, objectives and optimisation events, audiences and Advantage+, placements, budgets, bidding and the auction, the learning phase, Pixel and Conversions API, policies and special ad categories)
+7. `measuring-results` (the metric chain, profit, LTV and MER, attribution and its limits, incrementality and lift tests)
+8. `testing-and-iterating` (what to test, sample size and significance, peeking and multiple comparisons, creative fatigue, the weekly loop and scaling)
+9. `beyond-meta` (Google Search, Performance Max, YouTube and TikTok, landing pages and CRO, email, retention, organic and creators)
+10. `ethics-and-law` (truth in advertising and substantiation, endorsements and the reviews rule, privacy and consent, dark patterns and special categories)
 
 ### calculus-1 (MATH 220/221)
 A complete first course, starting from algebra and assuming no calculus. Geometric and physical
@@ -764,7 +786,7 @@ Capstone: analyse a real X-ray or gravitational-wave dataset and interpret it ph
 
 ## Completion status
 
-All 82 subjects are written. Every lesson is fully populated: none is marked `outline`.
+All 83 subjects are written. Every lesson is fully populated: none is marked `outline`.
 `npm run validate` reports no errors and no warnings.
 
 | Category | Subjects | Lessons |
@@ -778,8 +800,8 @@ All 82 subjects are written. Every lesson is fully populated: none is marked `ou
 | Chemistry | 2 | 69 |
 | Biology | 1 | 38 |
 | Astronomy | 6 | 158 |
-| Miscellaneous | 2 | 59 |
-| **Total** | **82** | **2,207** |
+| Miscellaneous | 3 | 102 |
+| **Total** | **83** | **2,250** |
 
 Run `npm run validate` for the per-subject table (modules, lessons, hours).
 

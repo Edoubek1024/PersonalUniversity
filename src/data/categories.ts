@@ -67,7 +67,7 @@ export const categories: Category[] = [
   {
     id: 'misc',
     title: 'Miscellaneous',
-    description: 'Useful subjects outside the main tracks, starting with how to found, fund and run a company.',
+    description: 'Useful subjects outside the main tracks: how to found, fund and run a company, how to advertise a product and improve the ads with data, and security governance and law.',
     accent: 'amber',
   },
 ];

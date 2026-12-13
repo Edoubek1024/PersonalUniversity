@@ -94,6 +94,10 @@ const uiuc: University = {
     'intro-astronomy': 'ASTR 100',
     'stellar-astrophysics': 'ASTR 404',
     'galaxies-cosmology': 'ASTR 406',
+    // Advertising: ADV 150 covers account planning, creative, media, research and consumer behaviour
+    // in their social and regulatory context. UIC has no close counterpart (MKTG 474 and 479 are
+    // narrower upper-division courses), so the subject is unmapped there.
+    'marketing-and-advertising': 'ADV 150',
   },
 };
 
